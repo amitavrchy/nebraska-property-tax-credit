@@ -75,7 +75,8 @@ void main() {
       await press(find.text('Take a photo'));
       await until(find.textContaining('We filled in what we could read'), seconds: 40);
     } else {
-      await choose('County', 'Douglas');
+      // Near the top of the list: names further down are only built once the list scrolls.
+      await choose('County', 'Adams');
       await type('Parcel ID', '1234567890');
       await type('School district tax paid in 2023', '2400');
       await type('Community college tax paid in 2023', '210');
