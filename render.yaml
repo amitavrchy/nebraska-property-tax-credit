@@ -1,0 +1,11 @@
+# A public demo on Render (https://render.com/docs/blueprint-spec). One container, made-up data, no secrets.
+# The data starts fresh whenever the server wakes up.
+services:
+  - type: web
+    name: nebraska-property-tax-credit-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./demo/Dockerfile
+    dockerContext: .
+    healthCheckPath: /ready
+    autoDeployTrigger: "off"

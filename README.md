@@ -46,6 +46,16 @@ docker compose run --rm seed         # demo accounts, for the one-click buttons
 
 Open http://localhost:8081 and pick a demo account on the start page. Texts, emails and payments are simulated.
 
+Or everything in one container, with data that starts fresh each time:
+
+```bash
+docker build -f demo/Dockerfile -t demo . && docker run --rm -p 8080:8080 demo
+```
+
+The same container can run as a public demo:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/amitavrchy/nebraska-property-tax-credit)
+
 ## How it fits together
 
 ```mermaid
@@ -64,6 +74,7 @@ flowchart LR
 | [frontend](frontend) | Website | React, Vite |
 | [mobile](mobile) | Android and iPhone app | Flutter, Riverpod |
 | [docs](docs) | Rules, with sources | |
+| [demo](demo) | Everything in one container | nginx, PostgreSQL |
 
 In the backend, `src/rules` holds the law and has no database code. `src/modules` holds this product's features. `src/platform` holds sign-in, encryption, files, messages, audit log and errors, and is shared with two sister projects, [80 Hours](https://github.com/amitavrchy/medicaid-hours) and [Cattle Tag Records](https://github.com/amitavrchy/cattle-tag), so a fix there belongs in all three. In the website and phone app the shared part is the `kit` folder.
 
@@ -87,7 +98,7 @@ cd mobile && flutter analyze && flutter test
 cd mobile && flutter test integration_test    # on an emulator, with the API and demo data running
 ```
 
-GitHub runs the first three, and builds the Docker images, on every push ([ci.yml](.github/workflows/ci.yml)).
+GitHub runs the first three, builds the Docker images and the Android app, and checks the demo container on every push ([ci.yml](.github/workflows/ci.yml)).
 
 ## Settings
 
@@ -134,7 +145,7 @@ Roles: `HOMEOWNER`, `CPA`, `SYSTEM_ADMIN`. Errors look like `{ "error": { "code"
 2. Behind a second proxy (a load balancer, for example), rate limits see the proxy's address. Set nginx's `real_ip` options for it in [frontend/nginx.conf](frontend/nginx.conf).
 3. In Stripe, point a webhook at `/v1/payments/webhook` with `checkout.session.completed`.
 4. `scripts/backup.sh` saves the database and files, and `scripts/restore.sh` puts them back. Keep `DATA_KEY` somewhere else: without it a backup cannot be read.
-5. For a public demo, set `DEMO=true` and load the seed. Visitors share the demo accounts, so start again with an empty database now and then.
+5. For a public demo, use the container in [demo](demo). It takes no keys, holds only made-up people, and starts with fresh data each time.
 6. To go back to an older version, start the older image. Migrations so far only add columns and tables, so older code keeps working.
 
 ## Known limits
