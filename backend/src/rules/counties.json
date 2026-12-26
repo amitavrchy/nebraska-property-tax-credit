@@ -1,0 +1,839 @@
+[
+{
+"number": 1,
+"name": "Adams",
+"averageValue": 217082,
+"maxExemptAge": 217082,
+"maxExemptDisability": 260499,
+"maxValueAge": 434164,
+"maxValueDisability": 488435
+},
+{
+"number": 2,
+"name": "Antelope",
+"averageValue": 163255,
+"maxExemptAge": 163255,
+"maxExemptDisability": 195906,
+"maxValueAge": 326510,
+"maxValueDisability": 367324
+},
+{
+"number": 3,
+"name": "Arthur",
+"averageValue": 114725,
+"maxExemptAge": 114725,
+"maxExemptDisability": 137670,
+"maxValueAge": 229450,
+"maxValueDisability": 258132
+},
+{
+"number": 4,
+"name": "Banner",
+"averageValue": 141839,
+"maxExemptAge": 141839,
+"maxExemptDisability": 170207,
+"maxValueAge": 283678,
+"maxValueDisability": 319138
+},
+{
+"number": 5,
+"name": "Blaine",
+"averageValue": 90296,
+"maxExemptAge": 90296,
+"maxExemptDisability": 108356,
+"maxValueAge": 180592,
+"maxValueDisability": 203166
+},
+{
+"number": 6,
+"name": "Boone",
+"averageValue": 191625,
+"maxExemptAge": 191625,
+"maxExemptDisability": 229950,
+"maxValueAge": 383250,
+"maxValueDisability": 431157
+},
+{
+"number": 7,
+"name": "Box Butte",
+"averageValue": 158806,
+"maxExemptAge": 158806,
+"maxExemptDisability": 190568,
+"maxValueAge": 317612,
+"maxValueDisability": 357314
+},
+{
+"number": 8,
+"name": "Boyd",
+"averageValue": 66695,
+"maxExemptAge": 66695,
+"maxExemptDisability": 80034,
+"maxValueAge": 133390,
+"maxValueDisability": 150064
+},
+{
+"number": 9,
+"name": "Brown",
+"averageValue": 133757,
+"maxExemptAge": 133757,
+"maxExemptDisability": 160509,
+"maxValueAge": 267514,
+"maxValueDisability": 300954
+},
+{
+"number": 10,
+"name": "Buffalo",
+"averageValue": 261650,
+"maxExemptAge": 261650,
+"maxExemptDisability": 313980,
+"maxValueAge": 523300,
+"maxValueDisability": 588713
+},
+{
+"number": 11,
+"name": "Burt",
+"averageValue": 195496,
+"maxExemptAge": 195496,
+"maxExemptDisability": 234596,
+"maxValueAge": 390992,
+"maxValueDisability": 439866
+},
+{
+"number": 12,
+"name": "Butler",
+"averageValue": 187289,
+"maxExemptAge": 187289,
+"maxExemptDisability": 224747,
+"maxValueAge": 374578,
+"maxValueDisability": 421401
+},
+{
+"number": 13,
+"name": "Cass",
+"averageValue": 259084,
+"maxExemptAge": 259084,
+"maxExemptDisability": 310901,
+"maxValueAge": 518168,
+"maxValueDisability": 582939
+},
+{
+"number": 14,
+"name": "Cedar",
+"averageValue": 163884,
+"maxExemptAge": 163884,
+"maxExemptDisability": 196661,
+"maxValueAge": 327768,
+"maxValueDisability": 368739
+},
+{
+"number": 15,
+"name": "Chase",
+"averageValue": 184216,
+"maxExemptAge": 184216,
+"maxExemptDisability": 221060,
+"maxValueAge": 368432,
+"maxValueDisability": 414486
+},
+{
+"number": 16,
+"name": "Cherry",
+"averageValue": 182451,
+"maxExemptAge": 182451,
+"maxExemptDisability": 218942,
+"maxValueAge": 364902,
+"maxValueDisability": 410515
+},
+{
+"number": 17,
+"name": "Cheyenne",
+"averageValue": 144523,
+"maxExemptAge": 144523,
+"maxExemptDisability": 173428,
+"maxValueAge": 289046,
+"maxValueDisability": 325177
+},
+{
+"number": 18,
+"name": "Clay",
+"averageValue": 143792,
+"maxExemptAge": 143792,
+"maxExemptDisability": 172551,
+"maxValueAge": 287584,
+"maxValueDisability": 323532
+},
+{
+"number": 19,
+"name": "Colfax",
+"averageValue": 208665,
+"maxExemptAge": 208665,
+"maxExemptDisability": 250398,
+"maxValueAge": 417330,
+"maxValueDisability": 469497
+},
+{
+"number": 20,
+"name": "Cuming",
+"averageValue": 217597,
+"maxExemptAge": 217597,
+"maxExemptDisability": 261117,
+"maxValueAge": 435194,
+"maxValueDisability": 489594
+},
+{
+"number": 21,
+"name": "Custer",
+"averageValue": 140135,
+"maxExemptAge": 140135,
+"maxExemptDisability": 168162,
+"maxValueAge": 280270,
+"maxValueDisability": 315304
+},
+{
+"number": 22,
+"name": "Dakota",
+"averageValue": 202769,
+"maxExemptAge": 202769,
+"maxExemptDisability": 243323,
+"maxValueAge": 405538,
+"maxValueDisability": 456231
+},
+{
+"number": 23,
+"name": "Dawes",
+"averageValue": 140691,
+"maxExemptAge": 140691,
+"maxExemptDisability": 168830,
+"maxValueAge": 281382,
+"maxValueDisability": 316555
+},
+{
+"number": 24,
+"name": "Dawson",
+"averageValue": 181167,
+"maxExemptAge": 181167,
+"maxExemptDisability": 217401,
+"maxValueAge": 362334,
+"maxValueDisability": 407626
+},
+{
+"number": 25,
+"name": "Deuel",
+"averageValue": 98112,
+"maxExemptAge": 98112,
+"maxExemptDisability": 117735,
+"maxValueAge": 196224,
+"maxValueDisability": 220752
+},
+{
+"number": 26,
+"name": "Dixon",
+"averageValue": 154316,
+"maxExemptAge": 154316,
+"maxExemptDisability": 185180,
+"maxValueAge": 308632,
+"maxValueDisability": 347211
+},
+{
+"number": 27,
+"name": "Dodge",
+"averageValue": 224201,
+"maxExemptAge": 224201,
+"maxExemptDisability": 269042,
+"maxValueAge": 448402,
+"maxValueDisability": 504453
+},
+{
+"number": 28,
+"name": "Douglas",
+"averageValue": 302282,
+"maxExemptAge": 302282,
+"maxExemptDisability": 362739,
+"maxValueAge": 604564,
+"maxValueDisability": 680135
+},
+{
+"number": 29,
+"name": "Dundy",
+"averageValue": 128527,
+"maxExemptAge": 128527,
+"maxExemptDisability": 154233,
+"maxValueAge": 257054,
+"maxValueDisability": 289186
+},
+{
+"number": 30,
+"name": "Fillmore",
+"averageValue": 136980,
+"maxExemptAge": 136980,
+"maxExemptDisability": 164376,
+"maxValueAge": 273960,
+"maxValueDisability": 308205
+},
+{
+"number": 31,
+"name": "Franklin",
+"averageValue": 112176,
+"maxExemptAge": 112176,
+"maxExemptDisability": 134612,
+"maxValueAge": 224352,
+"maxValueDisability": 252396
+},
+{
+"number": 32,
+"name": "Frontier",
+"averageValue": 151322,
+"maxExemptAge": 151322,
+"maxExemptDisability": 181587,
+"maxValueAge": 302644,
+"maxValueDisability": 340475
+},
+{
+"number": 33,
+"name": "Furnas",
+"averageValue": 125522,
+"maxExemptAge": 125522,
+"maxExemptDisability": 150627,
+"maxValueAge": 251044,
+"maxValueDisability": 282425
+},
+{
+"number": 34,
+"name": "Gage",
+"averageValue": 194772,
+"maxExemptAge": 194772,
+"maxExemptDisability": 233727,
+"maxValueAge": 389544,
+"maxValueDisability": 438237
+},
+{
+"number": 35,
+"name": "Garden",
+"averageValue": 96086,
+"maxExemptAge": 96086,
+"maxExemptDisability": 115304,
+"maxValueAge": 192172,
+"maxValueDisability": 216194
+},
+{
+"number": 36,
+"name": "Garfield",
+"averageValue": 165912,
+"maxExemptAge": 165912,
+"maxExemptDisability": 199095,
+"maxValueAge": 331824,
+"maxValueDisability": 373302
+},
+{
+"number": 37,
+"name": "Gosper",
+"averageValue": 301089,
+"maxExemptAge": 301089,
+"maxExemptDisability": 361307,
+"maxValueAge": 602178,
+"maxValueDisability": 677451
+},
+{
+"number": 38,
+"name": "Grant",
+"averageValue": 121470,
+"maxExemptAge": 121470,
+"maxExemptDisability": 145764,
+"maxValueAge": 242940,
+"maxValueDisability": 273308
+},
+{
+"number": 39,
+"name": "Greeley",
+"averageValue": 138025,
+"maxExemptAge": 138025,
+"maxExemptDisability": 165630,
+"maxValueAge": 276050,
+"maxValueDisability": 310557
+},
+{
+"number": 40,
+"name": "Hall",
+"averageValue": 231084,
+"maxExemptAge": 231084,
+"maxExemptDisability": 277301,
+"maxValueAge": 462168,
+"maxValueDisability": 519939
+},
+{
+"number": 41,
+"name": "Hamilton",
+"averageValue": 254534,
+"maxExemptAge": 254534,
+"maxExemptDisability": 305441,
+"maxValueAge": 509068,
+"maxValueDisability": 572702
+},
+{
+"number": 42,
+"name": "Harlan",
+"averageValue": 150607,
+"maxExemptAge": 150607,
+"maxExemptDisability": 180729,
+"maxValueAge": 301214,
+"maxValueDisability": 338866
+},
+{
+"number": 43,
+"name": "Hayes",
+"averageValue": 108244,
+"maxExemptAge": 108244,
+"maxExemptDisability": 129893,
+"maxValueAge": 216488,
+"maxValueDisability": 243549
+},
+{
+"number": 44,
+"name": "Hitchcock",
+"averageValue": 117423,
+"maxExemptAge": 117423,
+"maxExemptDisability": 140908,
+"maxValueAge": 234846,
+"maxValueDisability": 264202
+},
+{
+"number": 45,
+"name": "Holt",
+"averageValue": 136443,
+"maxExemptAge": 136443,
+"maxExemptDisability": 163732,
+"maxValueAge": 272886,
+"maxValueDisability": 306997
+},
+{
+"number": 46,
+"name": "Hooker",
+"averageValue": 165068,
+"maxExemptAge": 165068,
+"maxExemptDisability": 198082,
+"maxValueAge": 330136,
+"maxValueDisability": 371403
+},
+{
+"number": 47,
+"name": "Howard",
+"averageValue": 194023,
+"maxExemptAge": 194023,
+"maxExemptDisability": 232828,
+"maxValueAge": 388046,
+"maxValueDisability": 436552
+},
+{
+"number": 48,
+"name": "Jefferson",
+"averageValue": 130167,
+"maxExemptAge": 130167,
+"maxExemptDisability": 156201,
+"maxValueAge": 260334,
+"maxValueDisability": 292876
+},
+{
+"number": 49,
+"name": "Johnson",
+"averageValue": 182930,
+"maxExemptAge": 182930,
+"maxExemptDisability": 219516,
+"maxValueAge": 365860,
+"maxValueDisability": 411593
+},
+{
+"number": 50,
+"name": "Kearney",
+"averageValue": 217698,
+"maxExemptAge": 217698,
+"maxExemptDisability": 261238,
+"maxValueAge": 435396,
+"maxValueDisability": 489821
+},
+{
+"number": 51,
+"name": "Keith",
+"averageValue": 215255,
+"maxExemptAge": 215255,
+"maxExemptDisability": 258306,
+"maxValueAge": 430510,
+"maxValueDisability": 484324
+},
+{
+"number": 52,
+"name": "Keya Paha",
+"averageValue": 82607,
+"maxExemptAge": 82607,
+"maxExemptDisability": 99129,
+"maxValueAge": 165214,
+"maxValueDisability": 185866
+},
+{
+"number": 53,
+"name": "Kimball",
+"averageValue": 137921,
+"maxExemptAge": 137921,
+"maxExemptDisability": 165506,
+"maxValueAge": 275842,
+"maxValueDisability": 310323
+},
+{
+"number": 54,
+"name": "Knox",
+"averageValue": 123784,
+"maxExemptAge": 123784,
+"maxExemptDisability": 148541,
+"maxValueAge": 247568,
+"maxValueDisability": 278514
+},
+{
+"number": 55,
+"name": "Lancaster",
+"averageValue": 333050,
+"maxExemptAge": 333050,
+"maxExemptDisability": 399660,
+"maxValueAge": 666100,
+"maxValueDisability": 749363
+},
+{
+"number": 56,
+"name": "Lincoln",
+"averageValue": 201727,
+"maxExemptAge": 201727,
+"maxExemptDisability": 242073,
+"maxValueAge": 403454,
+"maxValueDisability": 453886
+},
+{
+"number": 57,
+"name": "Logan",
+"averageValue": 99401,
+"maxExemptAge": 99401,
+"maxExemptDisability": 119282,
+"maxValueAge": 198802,
+"maxValueDisability": 223653
+},
+{
+"number": 58,
+"name": "Loup",
+"averageValue": 187131,
+"maxExemptAge": 187131,
+"maxExemptDisability": 224558,
+"maxValueAge": 374262,
+"maxValueDisability": 421045
+},
+{
+"number": 59,
+"name": "Madison",
+"averageValue": 234344,
+"maxExemptAge": 234344,
+"maxExemptDisability": 281213,
+"maxValueAge": 468688,
+"maxValueDisability": 527274
+},
+{
+"number": 60,
+"name": "McPherson",
+"averageValue": 88994,
+"maxExemptAge": 88994,
+"maxExemptDisability": 106793,
+"maxValueAge": 177988,
+"maxValueDisability": 200237
+},
+{
+"number": 61,
+"name": "Merrick",
+"averageValue": 214861,
+"maxExemptAge": 214861,
+"maxExemptDisability": 257834,
+"maxValueAge": 429722,
+"maxValueDisability": 483438
+},
+{
+"number": 62,
+"name": "Morrill",
+"averageValue": 118409,
+"maxExemptAge": 118409,
+"maxExemptDisability": 142091,
+"maxValueAge": 236818,
+"maxValueDisability": 266421
+},
+{
+"number": 63,
+"name": "Nance",
+"averageValue": 136442,
+"maxExemptAge": 136442,
+"maxExemptDisability": 163731,
+"maxValueAge": 272884,
+"maxValueDisability": 306995
+},
+{
+"number": 64,
+"name": "Nemaha",
+"averageValue": 153017,
+"maxExemptAge": 153017,
+"maxExemptDisability": 183621,
+"maxValueAge": 306034,
+"maxValueDisability": 344289
+},
+{
+"number": 65,
+"name": "Nuckolls",
+"averageValue": 72244,
+"maxExemptAge": 72244,
+"maxExemptDisability": 86693,
+"maxValueAge": 144488,
+"maxValueDisability": 162549
+},
+{
+"number": 66,
+"name": "Otoe",
+"averageValue": 221618,
+"maxExemptAge": 221618,
+"maxExemptDisability": 265942,
+"maxValueAge": 443236,
+"maxValueDisability": 498641
+},
+{
+"number": 67,
+"name": "Pawnee",
+"averageValue": 111757,
+"maxExemptAge": 111757,
+"maxExemptDisability": 134109,
+"maxValueAge": 223514,
+"maxValueDisability": 251454
+},
+{
+"number": 68,
+"name": "Perkins",
+"averageValue": 172766,
+"maxExemptAge": 172766,
+"maxExemptDisability": 207320,
+"maxValueAge": 345532,
+"maxValueDisability": 388724
+},
+{
+"number": 69,
+"name": "Phelps",
+"averageValue": 203791,
+"maxExemptAge": 203791,
+"maxExemptDisability": 244550,
+"maxValueAge": 407582,
+"maxValueDisability": 458530
+},
+{
+"number": 70,
+"name": "Pierce",
+"averageValue": 201953,
+"maxExemptAge": 201953,
+"maxExemptDisability": 242344,
+"maxValueAge": 403906,
+"maxValueDisability": 454395
+},
+{
+"number": 71,
+"name": "Platte",
+"averageValue": 279454,
+"maxExemptAge": 279454,
+"maxExemptDisability": 335345,
+"maxValueAge": 558908,
+"maxValueDisability": 628772
+},
+{
+"number": 72,
+"name": "Polk",
+"averageValue": 199043,
+"maxExemptAge": 199043,
+"maxExemptDisability": 238852,
+"maxValueAge": 398086,
+"maxValueDisability": 447847
+},
+{
+"number": 73,
+"name": "Red Willow",
+"averageValue": 156430,
+"maxExemptAge": 156430,
+"maxExemptDisability": 187716,
+"maxValueAge": 312860,
+"maxValueDisability": 351968
+},
+{
+"number": 74,
+"name": "Richardson",
+"averageValue": 97374,
+"maxExemptAge": 97374,
+"maxExemptDisability": 116849,
+"maxValueAge": 194748,
+"maxValueDisability": 219092
+},
+{
+"number": 75,
+"name": "Rock",
+"averageValue": 81375,
+"maxExemptAge": 81375,
+"maxExemptDisability": 97650,
+"maxValueAge": 162750,
+"maxValueDisability": 183094
+},
+{
+"number": 76,
+"name": "Saline",
+"averageValue": 198895,
+"maxExemptAge": 198895,
+"maxExemptDisability": 238674,
+"maxValueAge": 397790,
+"maxValueDisability": 447514
+},
+{
+"number": 77,
+"name": "Sarpy",
+"averageValue": 344147,
+"maxExemptAge": 344147,
+"maxExemptDisability": 412977,
+"maxValueAge": 688294,
+"maxValueDisability": 774331
+},
+{
+"number": 78,
+"name": "Saunders",
+"averageValue": 355669,
+"maxExemptAge": 355669,
+"maxExemptDisability": 426803,
+"maxValueAge": 711338,
+"maxValueDisability": 800256
+},
+{
+"number": 79,
+"name": "Scotts Bluff",
+"averageValue": 169915,
+"maxExemptAge": 169915,
+"maxExemptDisability": 203898,
+"maxValueAge": 339830,
+"maxValueDisability": 382309
+},
+{
+"number": 80,
+"name": "Seward",
+"averageValue": 265688,
+"maxExemptAge": 265688,
+"maxExemptDisability": 318826,
+"maxValueAge": 531376,
+"maxValueDisability": 597798
+},
+{
+"number": 81,
+"name": "Sheridan",
+"averageValue": 99358,
+"maxExemptAge": 99358,
+"maxExemptDisability": 119230,
+"maxValueAge": 198716,
+"maxValueDisability": 223556
+},
+{
+"number": 82,
+"name": "Sherman",
+"averageValue": 125466,
+"maxExemptAge": 125466,
+"maxExemptDisability": 150560,
+"maxValueAge": 250932,
+"maxValueDisability": 282299
+},
+{
+"number": 83,
+"name": "Sioux",
+"averageValue": 89798,
+"maxExemptAge": 89798,
+"maxExemptDisability": 107758,
+"maxValueAge": 179596,
+"maxValueDisability": 202046
+},
+{
+"number": 84,
+"name": "Stanton",
+"averageValue": 237658,
+"maxExemptAge": 237658,
+"maxExemptDisability": 285190,
+"maxValueAge": 475316,
+"maxValueDisability": 534731
+},
+{
+"number": 85,
+"name": "Thayer",
+"averageValue": 137536,
+"maxExemptAge": 137536,
+"maxExemptDisability": 165044,
+"maxValueAge": 275072,
+"maxValueDisability": 309456
+},
+{
+"number": 86,
+"name": "Thomas",
+"averageValue": 117823,
+"maxExemptAge": 117823,
+"maxExemptDisability": 141388,
+"maxValueAge": 235646,
+"maxValueDisability": 265102
+},
+{
+"number": 87,
+"name": "Thurston",
+"averageValue": 134404,
+"maxExemptAge": 134404,
+"maxExemptDisability": 161285,
+"maxValueAge": 268808,
+"maxValueDisability": 302409
+},
+{
+"number": 88,
+"name": "Valley",
+"averageValue": 158244,
+"maxExemptAge": 158244,
+"maxExemptDisability": 189893,
+"maxValueAge": 316488,
+"maxValueDisability": 356049
+},
+{
+"number": 89,
+"name": "Washington",
+"averageValue": 354445,
+"maxExemptAge": 354445,
+"maxExemptDisability": 425334,
+"maxValueAge": 708890,
+"maxValueDisability": 797502
+},
+{
+"number": 90,
+"name": "Wayne",
+"averageValue": 216974,
+"maxExemptAge": 216974,
+"maxExemptDisability": 260369,
+"maxValueAge": 433948,
+"maxValueDisability": 488192
+},
+{
+"number": 91,
+"name": "Webster",
+"averageValue": 133455,
+"maxExemptAge": 133455,
+"maxExemptDisability": 160146,
+"maxValueAge": 266910,
+"maxValueDisability": 300274
+},
+{
+"number": 92,
+"name": "Wheeler",
+"averageValue": 112504,
+"maxExemptAge": 112504,
+"maxExemptDisability": 135005,
+"maxValueAge": 225008,
+"maxValueDisability": 253134
+},
+{
+"number": 93,
+"name": "York",
+"averageValue": 214977,
+"maxExemptAge": 214977,
+"maxExemptDisability": 257973,
+"maxValueAge": 429954,
+"maxValueDisability": 483699
+}
+]

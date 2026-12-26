@@ -1,0 +1,75 @@
+# Starts the database, the API and the web app together. Settings come from .env (see .env.example).
+name: property-tax
+
+x-api: &api
+  build: { context: ./backend, target: run }
+  environment: &settings
+    NODE_ENV: ${NODE_ENV:-development}
+    DATABASE_URL: postgresql://app:${POSTGRES_PASSWORD:?set it in .env}@db:5432/ptc
+    JWT_SECRET: ${JWT_SECRET:?set it in .env}
+    DATA_KEY: ${DATA_KEY:?set it in .env}
+    PUBLIC_API_URL: ${PUBLIC_URL:-http://localhost:8081}
+    PUBLIC_WEB_URL: ${PUBLIC_URL:-http://localhost:8081}
+    FILE_DIR: /data/files
+    S3_BUCKET: ${S3_BUCKET:-}
+    S3_ENDPOINT: ${S3_ENDPOINT:-}
+    S3_REGION: ${S3_REGION:-auto}
+    S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+    S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+    DEMO: ${DEMO:-false}
+    JOBS_ENABLED: "true"
+    TRUST_PROXY: "true"
+    TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+    TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+    TWILIO_FROM: ${TWILIO_FROM:-}
+    RESEND_API_KEY: ${RESEND_API_KEY:-}
+    EMAIL_FROM: ${EMAIL_FROM:-}
+    FILING_FEE_CENTS: ${FILING_FEE_CENTS:-1900}
+    CPA_PLAN_CENTS: ${CPA_PLAN_CENTS:-49900}
+    PAYMENTS: ${PAYMENTS:-simulated}
+    STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+    STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: ptc
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U app -d ptc"], interval: 5s, timeout: 3s, retries: 20 }
+    restart: unless-stopped
+
+  # Brings the database up to date, then stops. The API waits for it.
+  migrate:
+    <<: *api
+    build: { context: ./backend, target: build }
+    command: npm run db:migrate
+    depends_on: { db: { condition: service_healthy } }
+    restart: "no"
+
+  api:
+    <<: *api
+    volumes: [files:/data]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports: ["${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8081}:80"]
+    depends_on: { api: { condition: service_healthy } }
+    restart: unless-stopped
+
+  # Demo accounts. Only runs when asked for: docker compose run --rm seed
+  seed:
+    <<: *api
+    build: { context: ./backend, target: build }
+    command: npm run db:seed
+    profiles: [demo]
+    volumes: [files:/data]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+volumes:
+  db:
+  files:

@@ -1,0 +1,209 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  createdAt DateTime @default(now())
+  users     User[]
+  /// CPA plan. Forms can be generated without per-filing payment until this date.
+  planUntil DateTime?
+  clients   CpaClient[]
+}
+
+model User {
+  id                 String         @id @default(uuid()) @db.Uuid
+  email              String?        @unique
+  name               String
+  role               String
+  passwordHash       String?
+  mustChangePassword Boolean        @default(false)
+  failedLogins       Int            @default(0)
+  lockedUntil        DateTime?
+  disabledAt         DateTime?
+  orgId              String?        @db.Uuid
+  org                Organization?  @relation(fields: [orgId], references: [id])
+  refreshTokens      RefreshToken[]
+  passwordResets     PasswordReset[]
+  createdAt          DateTime       @default(now())
+  properties         Property[]
+  filings            Filing[]
+
+  @@index([orgId])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  family    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  /// Set only when a phone swapped this token for a new one.
+  replacedById String? @db.Uuid
+  createdAt DateTime  @default(now())
+
+  @@index([family])
+  @@index([userId])
+}
+
+model PasswordReset {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id        BigInt   @id @default(autoincrement())
+  at        DateTime @default(now())
+  actorId   String?  @db.Uuid
+  actorRole String?
+  orgId     String?  @db.Uuid
+  action    String
+  entity    String
+  entityId  String?
+  detail    Json?
+
+  @@index([orgId, at])
+  @@index([entity, entityId])
+}
+
+model StoredFile {
+  id        String   @id @default(uuid()) @db.Uuid
+  orgId     String?  @db.Uuid
+  ownerId   String?  @db.Uuid
+  name      String
+  mime      String
+  size      Int
+  sha256    String
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id         String    @id @default(uuid()) @db.Uuid
+  orgId      String?   @db.Uuid
+  subjectId  String?
+  channel    String
+  toEnc      String
+  subject    String?
+  bodyEnc    String
+  template   String
+  dedupeKey  String    @unique
+  status     String    @default("queued")
+  attempts   Int       @default(0)
+  sendAt     DateTime
+  claimedAt  DateTime?
+  sentAt     DateTime?
+  providerId String?
+  lastError  String?
+  createdAt  DateTime  @default(now())
+
+  @@index([status, sendAt])
+  @@index([subjectId])
+}
+
+/// A CPA firm's client. Tax identification numbers are never stored.
+model CpaClient {
+  id         String       @id @default(uuid()) @db.Uuid
+  orgId      String       @db.Uuid
+  org        Organization @relation(fields: [orgId], references: [id])
+  name       String
+  email      String?
+  reference  String?
+  createdAt  DateTime     @default(now())
+  properties Property[]
+  filings    Filing[]
+
+  @@index([orgId, name])
+}
+
+model Property {
+  id           String     @id @default(uuid()) @db.Uuid
+  ownerId      String?    @db.Uuid
+  owner        User?      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  clientId     String?    @db.Uuid
+  client       CpaClient? @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  address      String
+  countyNumber Int
+  parcelId     String
+  createdAt    DateTime   @default(now())
+
+  @@index([ownerId])
+  @@index([clientId])
+}
+
+model Filing {
+  id               String     @id @default(uuid()) @db.Uuid
+  ownerId          String     @db.Uuid
+  owner            User       @relation(fields: [ownerId], references: [id])
+  orgId            String?    @db.Uuid
+  clientId         String?    @db.Uuid
+  client           CpaClient? @relation(fields: [clientId], references: [id])
+  taxYear          Int
+  formType         String
+  taxpayerName     String
+  /// Names and mailing address only. Social Security numbers are never collected.
+  taxpayer         Json
+  returnType       String     @default("1040N")
+  originalFiledOn  String?
+  claimBy          String?
+  lines            Json
+  schoolCredit     Int
+  collegeCredit    Int
+  totalCredit      Int
+  rulesVersion     String
+  status           String     @default("draft")
+  submittedOn      String?
+  submissionNote   String?
+  formFileId       String?    @db.Uuid
+  paidAt           DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  payments         Payment[]
+
+  @@index([ownerId])
+  @@index([orgId, status])
+  @@index([claimBy])
+}
+
+model Payment {
+  id          String    @id @default(uuid()) @db.Uuid
+  kind        String    @default("filing")
+  orgId       String?   @db.Uuid
+  filingId    String?   @db.Uuid
+  filing      Filing?   @relation(fields: [filingId], references: [id])
+  provider    String
+  providerRef String    @unique
+  amountCents Int
+  currency    String    @default("usd")
+  status      String    @default("pending")
+  createdAt   DateTime  @default(now())
+  paidAt      DateTime?
+
+  @@index([filingId])
+}
+
+model Document {
+  id         String   @id @default(uuid()) @db.Uuid
+  ownerId    String   @db.Uuid
+  fileId     String   @db.Uuid
+  kind       String
+  ocrStatus  String   @default("pending")
+  extracted  Json?
+  createdAt  DateTime @default(now())
+
+  @@index([ownerId])
+}

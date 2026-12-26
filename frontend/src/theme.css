@@ -1,0 +1,36 @@
+/* County plat map: parcels tinted yellow, pink and green on white, with a slab face for headings. */
+:root{
+  --plat-yellow:#f4d35e;--plat-pink:#f2b8b0;--plat-green:#b9d8a8;--plat-blue:#bcd9e6;
+  --ink:#1b2b2a;--muted:#566563;--ground:#fff;--surface:#fff;--hover:#f0f4ef;--line:#d5ddd6;--line-strong:#8d9c97;
+  --action:#1c4a3f;--action-hover:#12352c;--on-action:#fff;--link:#1c5c4c;--focus:#d99a00;
+  --good:#2e7a3c;--good-soft:#e6f2e2;--warn:#c98a00;--warn-ink:#7a5200;--warn-soft:#fdf4d3;--bad:#a92a20;--bad-soft:#fbe9e6;--info:#33758f;--info-soft:#e5f1f6;--scrim:rgb(20 40 36/.5);
+  --font:"Public Sans Variable",system-ui,sans-serif;--font-head:"Bitter Variable",Georgia,serif;--head-weight:700;--head-track:-.01em;
+  --text-s:.875rem;--text-m:1rem;--text-l:1.375rem;--text-xl:1.9rem;
+  --radius:3px;--radius-control:3px;--status-shape:1px;
+}
+.top{background:var(--action);color:#fff}.top-in{max-width:72rem;margin:0 auto;padding:.6rem clamp(1rem,4vw,2.5rem);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.5rem;min-height:3.75rem}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1.05rem/1.15 var(--font-head);color:#fff;text-decoration:none;margin-right:auto}.brand img{width:1.9rem;height:1.9rem;outline:1px solid rgb(255 255 255/.4)}
+.top nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem}.top nav a,.top .btn-quiet{color:#fff;text-decoration:none;padding:.55rem .7rem;font-weight:600;min-height:2.75rem;display:inline-flex;align-items:center}.top nav a:hover,.top .btn-quiet:hover{background:rgb(255 255 255/.12)}.top nav a[aria-current=page]{box-shadow:inset 0 -3px var(--plat-yellow)}
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:var(--text-s)}.foot>div{max-width:72rem;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 3rem;display:grid;gap:.4rem}
+/* Landing */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;max-width:72rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1rem,4vw,2.5rem);display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start}
+.pitch{background:#fff;padding:1.5rem 1.75rem 1.75rem;display:grid;gap:1.1rem;justify-items:start;border:1px solid var(--ink)}.pitch h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.04}.pitch p{font-size:1.1rem}
+.statement{background:#fff;border:1px solid var(--ink);padding:0}.statement header{padding:1rem 1.25rem;border-bottom:1px solid var(--ink);display:flex;gap:1rem;justify-content:space-between;align-items:center;flex-wrap:wrap}.statement header .field{display:flex;align-items:center;gap:.6rem}.statement header .input{width:auto}
+.statement-row{display:grid;grid-template-columns:1fr 9.5rem;gap:1rem;align-items:center;padding:.55rem 1.25rem;border-bottom:1px solid var(--line)}.statement-row.mark{background:color-mix(in srgb,var(--tint) 38%,#fff)}.statement-row.other{color:var(--muted)}.statement-row.other span:last-child{text-align:right;font-size:var(--text-s)}
+.statement-row label{font-weight:600}.statement-row small{display:block;font-weight:400;color:var(--muted);font-size:var(--text-s)}.statement .input{text-align:right;font-variant-numeric:tabular-nums}
+.statement output{display:grid;gap:.35rem;padding:1.1rem 1.25rem;background:var(--action);color:#fff}.statement output strong{font:700 2rem/1 var(--font-head);font-variant-numeric:tabular-nums}.statement footer{padding:1rem 1.25rem;display:grid;gap:.75rem;justify-items:start}
+.years td:first-child,.years th{white-space:nowrap}.split{display:grid;gap:1.5rem 3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+/* App */
+.claims{display:grid;gap:0;border:1px solid var(--line-strong)}.claim{display:grid;grid-template-columns:5.5rem 1fr auto;gap:.25rem 1.25rem;align-items:center;padding:1rem 1.25rem 1rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.claim:last-child{border:0}.claim:hover{background:var(--hover)}
+.claim-year{align-self:stretch;margin-block:-1rem;display:grid;place-items:center;font:700 1.35rem/1 var(--font-head);background:var(--tint,var(--plat-green))}.claim-main{display:grid;gap:.15rem;min-width:0}.claim-money{font:700 1.35rem/1.1 var(--font-head);text-align:right;font-variant-numeric:tabular-nums}
+.parcel{border:1px solid var(--line-strong);border-left:.6rem solid var(--tint);padding:1.1rem 1.25rem;display:grid;gap:1rem}.parcel header{display:flex;justify-content:space-between;align-items:center}
+.editor{display:grid;gap:2rem 2.5rem;grid-template-columns:minmax(0,1fr) 19rem;align-items:start}.tally{position:sticky;top:1rem;border:1px solid var(--ink);background:#fff}.tally h2{padding:.9rem 1.1rem;font-size:1.05rem;border-bottom:1px solid var(--line)}.tally dl{padding:.9rem 1.1rem;display:grid;gap:.5rem}.tally dl>div{display:flex;justify-content:space-between;gap:1rem}.tally dd{font-variant-numeric:tabular-nums}.tally .sum{background:var(--action);color:#fff;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:baseline}.tally .sum strong{font:700 1.6rem/1 var(--font-head)}.tally .foot-note{padding:.9rem 1.1rem;font-size:var(--text-s);color:var(--muted)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:1rem;min-width:0}legend{font:700 var(--text-l)/1.2 var(--font-head);padding:0;margin-bottom:.25rem}
+.steps{list-style:none;padding:0;display:grid;gap:0;border-top:1px solid var(--line-strong)}.steps li{display:grid;grid-template-columns:2.4rem 1fr;gap:.25rem 1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}.steps .n{width:2rem;height:2rem;display:grid;place-items:center;font:700 1rem/1 var(--font-head);border:1px solid var(--line-strong)}.steps .done .n{background:var(--plat-green);border-color:var(--good)}.steps .now .n{background:var(--plat-yellow);border-color:var(--ink)}.steps .body{display:grid;gap:.7rem;justify-items:start}.steps .later{color:var(--muted)}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));border:1px solid var(--line-strong)}.figures>div{padding:.9rem 1.1rem;border-right:1px solid var(--line);display:grid;gap:.1rem}.figures dt{font-size:var(--text-s);color:var(--muted)}.figures dd{font:700 1.5rem/1.1 var(--font-head);font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}.filters .field{flex:1 1 12rem;max-width:20rem}
+@media(max-width:52rem){.editor{grid-template-columns:minmax(0,1fr)}.tally{position:static}.claim{grid-template-columns:4rem 1fr}.claim-money{grid-column:2;text-align:left}.statement-row{grid-template-columns:1fr 7.5rem}}
+@media(max-width:44rem){.top nav{order:3;width:100%;margin-inline:-.7rem;overflow-x:auto;flex-wrap:nowrap}.top nav a{white-space:nowrap}}
+@media(max-width:44rem){.top nav a{padding-inline:.6rem}.years thead{position:absolute;clip-path:inset(50%)}.years tr{display:grid;border-bottom:1px solid var(--line-strong)}.years td,.years th{border:0;padding:.35rem .9rem}.years th{padding-block:.6rem}.years td{display:grid;grid-template-columns:6.5rem 1fr;gap:.75rem}.years td:first-child{white-space:normal}.years td::before{content:attr(data-label);color:var(--muted);font-size:var(--text-s)}}
+@media print{.top,.foot,.actions{display:none}}

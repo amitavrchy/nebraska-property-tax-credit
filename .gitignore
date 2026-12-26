@@ -1,0 +1,7 @@
+.env
+.DS_Store
+backups/
+*.tsbuildinfo
+.idea/
+*.iml
+.flutter-plugins-dependencies
